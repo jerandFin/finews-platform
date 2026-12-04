@@ -38,6 +38,12 @@ body {
   color: #93c5fd;
 }
 
+.search-status {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
 .header-brand {
   color: #ffffff;
 }

@@ -17,6 +17,7 @@ const refreshBtn = document.getElementById("refresh-now");
 const searchInput = document.getElementById("search-input");
 const searchBtn = document.getElementById("search-btn");
 const clearBtn = document.getElementById("clear-btn");
+const searchStatus = document.getElementById("search-status");
 
 // --- STEP 2: Display today's date ---
 const today = new Date();
@@ -135,10 +136,9 @@ async function fetchNews(category) {
     const newUrls = new Set(data.articles.map(article => article.url).filter(url => !previousUrls.has(url)));
     const hadLiveFeed = allArticles.length > 0 && !showingSampleFeed;
 
-    buildFeaturedBanner(data.articles[0]);
-    articlesGrid.replaceChildren(...data.articles.slice(1).map(article => createArticleCard(article)));
     allArticles = data.articles;
     showingSampleFeed = data.feedStatus === "fallback";
+    renderSearchResults();
 
     if (showingSampleFeed) {
       refreshMessage.textContent = "Live headlines unavailable. Showing sample headlines.";
@@ -259,6 +259,44 @@ function displayReadingList() {
   }
   saved.forEach(article => articlesGrid.appendChild(createArticleCard(article, true)));
 }
+
+function renderSearchResults() {
+  if (!articlesGrid) return;
+
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  clearBtn.style.display = query ? "inline-block" : "none";
+  const matches = query
+    ? allArticles.filter(article => {
+        const searchableText = [article.title, article.description, article.source?.name]
+          .filter(Boolean).join(" ").toLocaleLowerCase();
+        return query.split(/\s+/).every(keyword => searchableText.includes(keyword));
+      })
+    : allArticles;
+
+  if (!query) searchStatus.textContent = "";
+  else if (matches.length === 0) searchStatus.textContent = "No articles found for “" + searchInput.value.trim() + "”.";
+  else searchStatus.textContent = matches.length + (matches.length === 1 ? " article found." : " articles found.");
+
+  if (matches.length === 0) {
+    featuredBanner.style.display = "none";
+    articlesGrid.replaceChildren();
+    return;
+  }
+
+  buildFeaturedBanner(matches[0]);
+  articlesGrid.replaceChildren(...matches.slice(1).map(article => createArticleCard(article)));
+}
+
+searchInput.addEventListener("input", renderSearchResults);
+searchBtn.addEventListener("click", renderSearchResults);
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") renderSearchResults();
+});
+clearBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  renderSearchResults();
+  searchInput.focus();
+});
 
 // --- STEP 10: Initialize ---
 if (articlesGrid) fetchNews("business");
