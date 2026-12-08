@@ -17,11 +17,19 @@
         .selector-label { font-weight: 600; color: #1e293b; font-size: 0.95rem; }
         .difficulty-select { padding: 10px 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: white; font-weight: 500; font-size: 0.95rem; color: #334155; outline: none; cursor: pointer; }
         
-        .gen-btn { background: #1e3a8a; color: white; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: background 0.2s; }
-        .gen-btn:hover { background: #172554; }
-        .nav-back { display: inline-block; margin-bottom: 20px; color: #1e3a8a; text-decoration: none; font-weight: 500; }
+        .gen-btn { background: var(--color-action); color: white; padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; transition: background 0.2s; }
+        .gen-btn:hover:not(:disabled) { background: var(--color-action-hover); }
+        .gen-btn:disabled { cursor: wait; opacity: 0.65; }
+        .nav-back { display: inline-block; margin-bottom: 20px; color: var(--color-action); text-decoration: none; font-weight: 600; }
+        .nav-back:hover { color: var(--color-action-hover); text-decoration: underline; text-underline-offset: 3px; }
         .correct-choice { background: #d4edda !important; border-color: #c3e6cb !important; color: #155724 !important; font-weight: 600; }
         .incorrect-choice { background: #f8d7da !important; border-color: #f5c6cb !important; color: #721c24 !important; }
+
+        @media (max-width: 680px) {
+            .quiz-container { margin: 20px auto; padding: 14px; }
+            .controls-row { align-items: stretch; flex-direction: column; gap: 10px; }
+            .difficulty-select, .gen-btn { width: 100%; }
+        }
     </style>
 </head>
 <body>
