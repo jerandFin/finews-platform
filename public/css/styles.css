@@ -187,6 +187,43 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   border-bottom-color: var(--color-action);
 }
 
+.others-toggle { display: inline-flex; align-items: center; gap: 7px; }
+.others-toggle[aria-expanded="true"] { color: var(--color-primary); border-bottom-color: var(--color-action); }
+.others-chevron { color: var(--color-action); font-size: 0.72rem; transition: transform 150ms ease; }
+.others-toggle[aria-expanded="true"] .others-chevron { transform: rotate(180deg); }
+
+.others-menu {
+  display: grid;
+  width: min(100% - 48px, 1200px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 auto 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+}
+
+.others-menu[hidden] { display: none; }
+
+.others-item {
+  min-height: 40px;
+  padding: 8px 12px;
+  color: var(--color-primary);
+  background: #f5f7fa;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: left;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.others-item:hover, .others-item.active {
+  color: var(--color-action-hover);
+  background: #e7f1f1;
+  border-color: #b5d1d2;
+}
+
 .quiz-nav-btn {
   margin-left: auto;
   padding: 8px 14px;
@@ -384,6 +421,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .nav-inner { gap: 0; }
   .nav-btn { padding: 13px 10px 11px; font-size: 0.7rem; }
   .quiz-nav-btn { margin-left: 8px; padding: 7px 10px; }
+  .others-menu { width: min(100% - 28px, 1200px); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
+  .others-item { min-height: 38px; font-size: 0.74rem; }
   .refresh-status { gap: 7px 9px; padding: 9px 10px; font-size: 0.72rem; }
   .refresh-status #refresh-now { min-height: 28px; padding: 3px 8px; font-size: 0.7rem; }
   #refresh-message { font-size: 0.72rem; }

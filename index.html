@@ -62,14 +62,22 @@
 
   <nav class="category-nav">
     <div class="nav-inner">
-      <button class="nav-btn active" data-category="business">Business</button>
-      <button class="nav-btn" data-category="technology">Technology</button>
-      <button class="nav-btn" data-category="science">Science</button>
-      <button class="nav-btn" data-category="health">Health</button>
+      <button class="nav-btn active" data-category="global-business">Global Business</button>
+      <button class="nav-btn" data-category="economics">Economics</button>
+      <button class="nav-btn" data-category="analysis">Analysis</button>
+      <button class="nav-btn others-toggle" id="others-toggle" type="button" aria-expanded="false" aria-controls="others-menu">
+        Others <span class="others-chevron" aria-hidden="true">▾</span>
+      </button>
       <button class="nav-btn" id="reading-list-btn" data-category="saved">📑 Reading List</button>
 
       <!-- (B) & (C) Navigation to Quiz Page in main root -->
       <a href="/quiz" class="nav-btn quiz-nav-btn">🎯 Quiz</a>
+    </div>
+    <div class="others-menu" id="others-menu" hidden role="group" aria-label="Other news categories">
+      <button class="others-item" type="button" data-category="business">Business</button>
+      <button class="others-item" type="button" data-category="technology">Technology</button>
+      <button class="others-item" type="button" data-category="science">Science</button>
+      <button class="others-item" type="button" data-category="health">Health</button>
     </div>
   </nav>
 

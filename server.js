@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const practiceQuiz = require('./quiz-practice');
+const { NEWS_CATEGORIES, createNewsFeedLoader } = require('./news-feed-cache');
 const app = express();
 
 app.use(express.json());
@@ -67,27 +68,17 @@ async function fetchLiveNewsHeadlines(category = 'business') {
 }
 
 // --- NEWS FEED API ENDPOINT (For Frontend Web Display) ---
+const loadNewsFeed = createNewsFeedLoader();
+
 app.get("/api/news", async (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     const apiKey = process.env.NEWS_API_KEY;
-    const category = req.query.category || 'business';
-
-    if (apiKey) {
-        try {
-            const response = await fetch(`https://newsapi.org/v2/top-headlines?country=us&category=${category}&pageSize=50&apiKey=${apiKey}`);
-            const data = await response.json();
-            
-            // If NewsAPI responds successfully with articles
-            if (data.status === "ok" && data.articles && data.articles.length > 0) {
-                return res.json(data);
-            }
-        } catch (error) {
-            console.warn("News API remote fetch blocked or failed.");
-        }
+    const category = req.query.category || 'global-business';
+    if (!Object.hasOwn(NEWS_CATEGORIES, category)) {
+        return res.status(400).json({ status: 'error', message: 'Unsupported news category' });
     }
 
-    // System Guard: Deliver Fallback News Feed so UI never stays empty
-    res.status(200).json({ status: "ok", feedStatus: "fallback", articles: fallbackArticles });
+    res.status(200).json(await loadNewsFeed(category, apiKey, fallbackArticles));
 });
 
 // Helper: Safely parse JSON string returned by LLMs (strips markdown code blocks)
