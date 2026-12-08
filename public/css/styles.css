@@ -404,10 +404,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .empty-list h3 { margin: 0; color: var(--color-primary); }
 
 .site-footer { padding: 18px 0; color: #d5dfeb; background: var(--color-primary-deep); font-size: 0.78rem; }
+.contact-section { width: min(100% - 48px, 1200px); margin: 0 auto 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(213, 223, 235, 0.24); }
+.contact-section h2 { margin: 0 0 9px; color: #fff; font-size: 0.9rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; list-style: none; }
+.contact-links li { display: flex; flex-wrap: wrap; gap: 6px; }
+.contact-links li > span { color: #aebdce; }
+.contact-links a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.contact-links a:hover { color: #e1c678; }
 .site-footer > p { margin-top: 0; margin-bottom: 0; }
 
 @media (max-width: 640px) {
-  .header-inner, .nav-inner, .refresh-status, .search-inner, .main-content, .site-footer > p { width: min(100% - 28px, 1200px); }
+  .header-inner, .nav-inner, .refresh-status, .search-inner, .main-content, .site-footer > p, .contact-section { width: min(100% - 28px, 1200px); }
   .site-header { padding: 18px 0 16px; }
   .header-inner { align-items: flex-start; gap: 8px 12px; }
   .header-brand { flex: 1 1 100%; }
