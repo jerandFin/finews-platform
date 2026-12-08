@@ -1,7 +1,7 @@
 const NEWS_CATEGORIES = Object.freeze({
-    'global-business': {
+    'global-markets': {
         endpoint: 'everything',
-        query: '"global business" OR "global markets" OR "international trade" OR multinational'
+        query: '"global markets" OR "stock market" OR "equity markets" OR "bond markets" OR "foreign exchange" OR commodities'
     },
     economics: {
         endpoint: 'everything',

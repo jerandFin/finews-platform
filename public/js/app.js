@@ -30,7 +30,7 @@ const formattedDate = today.toLocaleDateString("en-US", {
 if (currentDateEl) currentDateEl.textContent = formattedDate;
 
 // --- STEP 3: Track current state ---
-let currentCategory = "global-business";
+let currentCategory = "global-markets";
 let allArticles = [];
 let timerId = null;
 let newsRequest = null;
@@ -336,4 +336,4 @@ clearBtn.addEventListener("click", () => {
 });
 
 // --- STEP 10: Initialize ---
-if (articlesGrid) fetchNews("global-business");
+if (articlesGrid) fetchNews("global-markets");

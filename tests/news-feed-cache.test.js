@@ -9,14 +9,15 @@ const successResponse = {
 };
 
 test('custom sections use the NewsAPI search endpoint with targeted queries', () => {
-    for (const category of ['global-business', 'economics', 'analysis']) {
+    for (const category of ['global-markets', 'economics', 'analysis']) {
         const url = buildNewsApiUrl(category, 'test-key');
         assert.equal(url.pathname, '/v2/everything');
         assert.equal(url.searchParams.get('pageSize'), '50');
         assert.equal(url.searchParams.get('language'), 'en');
         assert.ok(url.searchParams.get('q'));
     }
-    assert.match(NEWS_CATEGORIES['global-business'].query, /global markets/i);
+    assert.match(NEWS_CATEGORIES['global-markets'].query, /global markets/i);
+    assert.match(NEWS_CATEGORIES['global-markets'].query, /stock market/i);
     assert.match(NEWS_CATEGORIES.economics.query, /inflation/i);
     assert.match(NEWS_CATEGORIES.analysis.query, /editorial/i);
 });
@@ -76,14 +77,14 @@ test('failed and exhausted-quota responses use fallback data and back off for an
         }
     });
 
-    assert.deepEqual(await load('global-business', 'key', fallback), {
+    assert.deepEqual(await load('global-markets', 'key', fallback), {
         status: 'ok', feedStatus: 'fallback', articles: fallback
     });
-    await load('global-business', 'key', fallback);
+    await load('global-markets', 'key', fallback);
     assert.equal(calls, 1);
 
     clock += 60 * 60 * 1000 + 1;
-    await load('global-business', 'key', fallback);
+    await load('global-markets', 'key', fallback);
     assert.equal(calls, 2);
 });
 
@@ -101,9 +102,9 @@ test('live headlines already cached in another section are removed', async () =>
         })
     });
 
-    const globalBusiness = await load('global-business', 'key', fallback);
+    const globalMarkets = await load('global-markets', 'key', fallback);
     const economics = await load('economics', 'key', fallback);
-    assert.deepEqual(globalBusiness.articles.map(article => article.title), ['Shared headline', 'Global business headline']);
+    assert.deepEqual(globalMarkets.articles.map(article => article.title), ['Shared headline', 'Global business headline']);
     assert.deepEqual(economics.articles.map(article => article.title), ['Economics headline']);
 });
 
@@ -113,7 +114,7 @@ test('a section with only cached duplicates reports no unique headlines', async 
     });
 
     await load('business', 'key', fallback);
-    const result = await load('global-business', 'key', fallback);
+    const result = await load('global-markets', 'key', fallback);
     assert.equal(result.feedStatus, 'no-unique-headlines');
     assert.deepEqual(result.articles, []);
 });
