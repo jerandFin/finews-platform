@@ -43,10 +43,25 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .site-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 23px 0 21px;
   color: #fff;
   background: var(--color-header);
   border-bottom: 3px solid var(--color-accent);
+}
+
+/* Quiet orbital arcs stay in the outer gutters; the masthead remains clear. */
+.site-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 160px 72px at 0% 50%, transparent 56%, rgba(91, 200, 218, 0.25) 56.4%, transparent 57.2%, transparent 70%, rgba(91, 200, 218, 0.13) 70.4%, transparent 71.2%),
+    radial-gradient(ellipse 160px 72px at 100% 50%, transparent 56%, rgba(91, 200, 218, 0.25) 56.4%, transparent 57.2%, transparent 70%, rgba(91, 200, 218, 0.13) 70.4%, transparent 71.2%);
+  pointer-events: none;
+  content: "";
 }
 
 .header-inner, .nav-inner, .refresh-status, .search-inner, .main-content, .site-footer > p {
@@ -412,6 +427,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .contact-links a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .contact-links a:hover { color: #e1c678; }
 .site-footer > p { margin-top: 0; margin-bottom: 0; }
+
+@media (max-width: 1360px) {
+  .site-header::before { display: none; }
+}
 
 @media (max-width: 640px) {
   .header-inner, .nav-inner, .refresh-status, .search-inner, .main-content, .site-footer > p, .contact-section { width: min(100% - 28px, 1200px); }
