@@ -62,11 +62,69 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   gap: 24px;
 }
 
-.header-brand { color: #fff; }
+.header-brand { min-width: 0; color: #fff; }
+
+.brand-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.jer-symbol {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  color: #f5f7fa;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.jer-signature {
+  display: flex;
+  width: 48px;
+  flex: 0 0 48px;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.jer-wordmark {
+  color: #f5f7fa;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.1;
+}
+
+.brand-ornament {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 4px;
+}
+
+.brand-ornament::before, .brand-ornament::after {
+  height: 1px;
+  flex: 1;
+  background: var(--color-accent);
+  content: "";
+}
+
+.brand-ornament > span {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
 
 .logo {
   display: block;
-  margin: 0 0 3px;
+  margin: 0;
   color: #fff;
   font-family: var(--font-display);
   font-size: clamp(1.8rem, 3vw, 2.25rem);
@@ -300,9 +358,15 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 @media (max-width: 640px) {
   .header-inner, .nav-inner, .refresh-status, .search-inner, .main-content, .site-footer > p { width: min(100% - 28px, 1200px); }
   .site-header { padding: 18px 0 16px; }
-  .header-inner { align-items: flex-start; gap: 12px; }
+  .header-inner { align-items: flex-start; gap: 8px 12px; }
+  .header-brand { flex: 1 1 100%; }
+  .brand-identity { gap: 8px; }
+  .jer-symbol { width: 42px; height: 42px; flex-basis: 42px; font-size: 1.75rem; }
+  .jer-signature { width: 42px; flex-basis: 42px; }
+  .jer-wordmark { font-size: 1.35rem; }
+  .logo { font-size: 1.8rem; }
   .tagline { font-size: 0.62rem; letter-spacing: 0.09em; }
-  .header-date { max-width: 44%; padding-top: 6px; font-size: 0.75rem; white-space: normal; }
+  .header-date { width: 100%; max-width: none; padding-top: 0; font-size: 0.75rem; white-space: normal; }
   .nav-inner { gap: 0; }
   .nav-btn { padding: 13px 10px 11px; font-size: 0.7rem; }
   .quiz-nav-btn { margin-left: 8px; padding: 7px 10px; }
