@@ -1,5 +1,5 @@
 // ============================================
-// app.js — FinNews Platform Frontend
+// app.js — World Scope Frontend
 // ============================================
 
 // --- STEP 1: Connect to page elements ---
