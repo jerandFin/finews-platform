@@ -2,6 +2,7 @@
   color-scheme: light;
   --color-primary: #142a43;
   --color-primary-deep: #0d1d30;
+  --color-header: #202326;
   --color-accent: #c6a86a;
   --color-action: #176b70;
   --color-action-hover: #10575c;
@@ -44,7 +45,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .site-header {
   padding: 23px 0 21px;
   color: #fff;
-  background: var(--color-primary);
+  background: var(--color-header);
   border-bottom: 3px solid var(--color-accent);
 }
 
