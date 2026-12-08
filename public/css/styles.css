@@ -216,7 +216,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 
 .refresh-divider { color: #9aa8b6; }
-#refresh-message { color: var(--color-action); font-weight: 600; }
+#refresh-message { color: var(--color-action); font-size: 0.75rem; font-weight: 600; }
 #countdown-timer { color: var(--color-primary); font-variant-numeric: tabular-nums; font-weight: 700; }
 
 #refresh-now, .search-btn, .clear-btn, .bookmark-btn, .remove-btn {
@@ -235,6 +235,20 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 #refresh-now:hover, .search-btn:hover, .bookmark-btn:hover, .remove-btn:hover {
   background: var(--color-action-hover);
   border-color: var(--color-action-hover);
+}
+
+.refresh-status #refresh-now {
+  min-height: 30px;
+  padding: 4px 10px;
+  color: var(--color-primary-deep);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  font-size: 0.75rem;
+}
+
+.refresh-status #refresh-now:hover:not(:disabled) {
+  background: #b59656;
+  border-color: #b59656;
 }
 
 #refresh-now:disabled { cursor: wait; opacity: 0.65; }
@@ -371,7 +385,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .nav-btn { padding: 13px 10px 11px; font-size: 0.7rem; }
   .quiz-nav-btn { margin-left: 8px; padding: 7px 10px; }
   .refresh-status { gap: 7px 9px; padding: 9px 10px; font-size: 0.72rem; }
-  #refresh-now { min-height: 32px; padding: 5px 9px; font-size: 0.74rem; }
+  .refresh-status #refresh-now { min-height: 28px; padding: 3px 8px; font-size: 0.7rem; }
+  #refresh-message { font-size: 0.72rem; }
   .search-inner { gap: 8px; }
   .search-input { flex-basis: 100%; }
   .main-content { padding-top: 8px; }
