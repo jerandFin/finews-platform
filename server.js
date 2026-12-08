@@ -180,7 +180,7 @@ Return ONLY a valid JSON array like this:
                 "Authorization": `Bearer ${apiKey}`,
                 "Content-Type": "application/json",
                 "HTTP-Referer": "https://finnews-quiz.onrender.com",
-                "X-Title": "FinNews Quiz App"
+                "X-Title": "World Scope Quiz App"
             },
             body: JSON.stringify({
                 model: "openrouter/free", 
@@ -288,4 +288,4 @@ app.use((req, res) => {
 });
 
 const PORT = process.env.PORT || 10000;
-app.listen(PORT, () => console.log(`FinNews Multi-Engine Server active on port ${PORT}`));
+app.listen(PORT, () => console.log(`World Scope Multi-Engine Server active on port ${PORT}`));
