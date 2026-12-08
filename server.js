@@ -73,7 +73,7 @@ const loadNewsFeed = createNewsFeedLoader();
 app.get("/api/news", async (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     const apiKey = process.env.NEWS_API_KEY;
-    const category = req.query.category || 'global-business';
+    const category = req.query.category || 'global-markets';
     if (!Object.hasOwn(NEWS_CATEGORIES, category)) {
         return res.status(400).json({ status: 'error', message: 'Unsupported news category' });
     }
