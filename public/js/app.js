@@ -7,7 +7,10 @@ const articlesGrid = document.getElementById("articles-grid");
 const loadingState = document.getElementById("loading");
 const errorState = document.getElementById("error");
 const currentDateEl = document.getElementById("current-date");
-const navButtons = document.querySelectorAll(".nav-btn");
+const navButtons = document.querySelectorAll("[data-category]");
+const othersToggle = document.getElementById("others-toggle");
+const othersMenu = document.getElementById("others-menu");
+const categoryNav = document.querySelector(".category-nav");
 const featuredBanner = document.getElementById("featured-banner");
 const countdownEl = document.getElementById("countdown-timer");
 const lastCheckEl = document.getElementById("last-updated-text");
@@ -27,7 +30,7 @@ const formattedDate = today.toLocaleDateString("en-US", {
 if (currentDateEl) currentDateEl.textContent = formattedDate;
 
 // --- STEP 3: Track current state ---
-let currentCategory = "business";
+let currentCategory = "global-business";
 let allArticles = [];
 let timerId = null;
 let newsRequest = null;
@@ -125,6 +128,16 @@ async function fetchNews(category) {
     if (!response.ok) throw new Error("News request failed");
     const data = await response.json();
     if (newsRequest !== request) return;
+    if (data.feedStatus === "no-unique-headlines") {
+      allArticles = [];
+      showingSampleFeed = false;
+      featuredBanner.style.display = "none";
+      articlesGrid.innerHTML = `<div class="empty-list"><h3>No unique headlines in this section</h3></div>`;
+      searchStatus.textContent = "";
+      lastCheckEl.textContent = `Last checked: ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" })}`;
+      refreshMessage.textContent = "No unique headlines in this section.";
+      return;
+    }
     if (!Array.isArray(data.articles) || data.articles.length === 0) {
       throw new Error("No headlines returned");
     }
@@ -223,11 +236,14 @@ function createArticleCard(article, isSavedView = false) {
 // --- STEP 9: Navigation & Refresh Logic ---
 navButtons.forEach(button => {
   button.addEventListener("click", (e) => {
-    if (button.getAttribute("href") === "/quiz") return;
     e.preventDefault();
-    navButtons.forEach(btn => btn.classList.remove("active"));
-    button.classList.add("active");
     const category = button.getAttribute("data-category");
+    const isOtherCategory = ["business", "technology", "science", "health"].includes(category);
+    navButtons.forEach(btn => btn.classList.toggle("active", btn === button));
+    othersToggle.classList.toggle("active", isOtherCategory);
+    othersMenu.hidden = true;
+    othersToggle.setAttribute("aria-expanded", "false");
+
     if (category === "saved") {
       newsRequest?.abort();
       newsRequest = null;
@@ -244,6 +260,27 @@ navButtons.forEach(button => {
       fetchNews(category);
     }
   });
+});
+
+othersToggle.addEventListener("click", () => {
+  const isExpanded = othersToggle.getAttribute("aria-expanded") === "true";
+  othersToggle.setAttribute("aria-expanded", String(!isExpanded));
+  othersMenu.hidden = isExpanded;
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !othersMenu.hidden) {
+    othersMenu.hidden = true;
+    othersToggle.setAttribute("aria-expanded", "false");
+    othersToggle.focus();
+  }
+});
+
+document.addEventListener("click", event => {
+  if (!categoryNav.contains(event.target) && !othersMenu.hidden) {
+    othersMenu.hidden = true;
+    othersToggle.setAttribute("aria-expanded", "false");
+  }
 });
 
 refreshBtn.addEventListener("click", () => fetchNews(currentCategory));
@@ -299,4 +336,4 @@ clearBtn.addEventListener("click", () => {
 });
 
 // --- STEP 10: Initialize ---
-if (articlesGrid) fetchNews("business");
+if (articlesGrid) fetchNews("global-business");
