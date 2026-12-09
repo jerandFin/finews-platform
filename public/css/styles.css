@@ -307,15 +307,15 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .refresh-status #refresh-now {
   min-height: 30px;
   padding: 4px 10px;
-  color: #000;
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+  color: #fff;
+  background: #000;
+  border-color: #000;
   font-size: 0.75rem;
 }
 
 .refresh-status #refresh-now:hover:not(:disabled) {
-  background: #b59656;
-  border-color: #b59656;
+  background: #252525;
+  border-color: #252525;
 }
 
 #refresh-now:disabled { cursor: wait; opacity: 0.65; }
