@@ -96,10 +96,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .brand-slogan {
   margin: 0 0 9px;
-  color: #f0d99e;
+  color: #dce8f1;
+  font-family: var(--font-body);
   font-size: clamp(0.9rem, 1.6vw, 1.05rem);
   font-weight: 500;
-  letter-spacing: 0.015em;
+  letter-spacing: 0;
   line-height: 1.4;
 }
 
